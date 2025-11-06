@@ -185,6 +185,14 @@ This is a personal project following the [Speckit](https://github.com/danielraff
 
 MIT
 
+## Screenshots
+
+![alt text](image-1.png)
+Figure: Landing Page
+
+![alt text](image.png)
+Figure: Task Management Page
+
 ## Acknowledgments
 
 Built following modern web development best practices and the project constitution (v2.1.0).
