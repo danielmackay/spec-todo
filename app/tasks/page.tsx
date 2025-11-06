@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useTasks } from '@/lib/hooks/useTasks';
 import { TaskList } from '@/components/TaskList';
 import { CreateTaskForm } from '@/components/CreateTaskForm';
+import { StorageWarning } from '@/components/StorageWarning';
 import type { Priority } from '@/lib/types';
 
 export default function TasksPage() {
@@ -56,6 +57,9 @@ export default function TasksPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Storage Warning Banner */}
+      <StorageWarning />
+
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">
         <div className="container-custom py-4">
