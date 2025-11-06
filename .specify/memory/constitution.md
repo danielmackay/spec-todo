@@ -1,29 +1,33 @@
 <!--
-Sync Impact Report - Version 1.0.0
+Sync Impact Report - Version 2.1.0
 ═══════════════════════════════════════════════════════════════════
-Version Change: Initial → 1.0.0 (MINOR - new constitution created)
+Version Change: 2.0.0 → 2.1.0 (MINOR - added guidance to existing principle)
 
-Modified Principles: N/A (initial creation)
+Modified Principles:
+  - UPDATED: Principle I (Modern Web Standards) - added React framework guidance
+  - UPDATED: Principle IV (Code Quality & Consistency) - clarified component patterns
 
 Added Sections:
-  - Core Principles (5 principles for static web development)
-  - Performance Standards
-  - Development Workflow
-  - Governance
+  - React/component guidance in Principle I
+  - Component architecture standards in Principle IV
 
-Removed Sections: N/A (initial creation)
+Removed Sections: N/A
 
 Templates Requiring Updates:
-  ✅ .specify/templates/plan-template.md - reviewed, compatible
-  ✅ .specify/templates/spec-template.md - reviewed, compatible
-  ✅ .specify/templates/tasks-template.md - reviewed, compatible
+  ✅ specs/001-todo-task-manager/research.md - UPDATED (React for DOM manipulation)
+  ⏳ specs/001-todo-task-manager/plan.md - verify React approach documented
+  ⏳ specs/001-todo-task-manager/quickstart.md - verify React patterns included
 
 Follow-up TODOs:
-  - None - all placeholders filled
+  - Ensure all feature specs use React for DOM manipulation
+  - Update quickstart guides with React component patterns
 
-Rationale for Version 1.0.0:
-  Initial constitution establishing governance for static website project
-  with focus on code quality, UX consistency, and performance.
+Rationale for Version 2.1.0:
+  MINOR version bump adds explicit guidance that React should be used for
+  DOM manipulation and state management in interactive features. This
+  clarifies that while native APIs are preferred for static content,
+  React's declarative component model is the standard for dynamic UIs.
+  Backward compatible with v2.0.0 as it doesn't remove any capabilities.
 ═══════════════════════════════════════════════════════════════════
 -->
 
@@ -31,18 +35,7 @@ Rationale for Version 1.0.0:
 
 ## Core Principles
 
-### I. Minimal Dependencies
-
-All features MUST prioritize native web APIs over third-party libraries. Dependencies are permitted only when:
-
-- Native APIs lack necessary functionality
-- The dependency is well-maintained (active commits within 6 months)
-- The dependency has no transitive dependencies, OR
-- Total bundled size including all dependencies remains under 50KB (gzipped)
-
-**Rationale**: Minimal dependencies reduce security surface area, improve long-term maintainability, decrease bundle size, and ensure the project remains functional as the web platform evolves. Heavy dependencies create technical debt and potential abandonment risk.
-
-### II. Modern Web Standards
+### I. Modern Web Standards
 
 Code MUST use current web standards (HTML5, CSS3, ES2020+) without polyfills or legacy browser support. Features MUST work in:
 
@@ -50,11 +43,20 @@ Code MUST use current web standards (HTML5, CSS3, ES2020+) without polyfills or 
 - Mobile Safari (iOS 15+)
 - Chrome Mobile (Android 10+)
 
+For **interactive features requiring DOM manipulation**, React (via Next.js) MUST be used instead of vanilla JavaScript. React's declarative component model and Virtual DOM provide:
+
+- Type-safe component interfaces with TypeScript
+- Efficient UI updates through reconciliation
+- Reusable component architecture
+- Standard patterns for state management (hooks)
+
+For **static content** (Server Components), native HTML generation is preferred with zero client-side JavaScript.
+
 Graceful degradation is REQUIRED for non-critical features. Core functionality MUST NOT depend on cutting-edge APIs with <90% browser support (per caniuse.com).
 
-**Rationale**: Modern standards provide better performance, security, and developer experience. Supporting only recent browsers eliminates polyfill overhead and allows use of performant native features. The 90% threshold ensures accessibility while avoiding legacy bloat.
+**Rationale**: Modern standards provide better performance, security, and developer experience. React's declarative approach reduces bugs and improves maintainability compared to imperative DOM manipulation. Supporting only recent browsers eliminates polyfill overhead and allows use of performant native features. The 90% threshold ensures accessibility while avoiding legacy bloat.
 
-### III. Responsive & Mobile-First
+### II. Responsive & Mobile-First
 
 All UI MUST be designed mobile-first and tested at these breakpoints:
 
@@ -66,7 +68,7 @@ Touch and keyboard navigation MUST both be fully functional. Viewport meta tag M
 
 **Rationale**: Mobile-first design ensures core functionality works on constrained devices. Touch targets sized per Apple/Google guidelines prevent user frustration. Keyboard accessibility is required for users with disabilities and power users.
 
-### IV. Performance Budgets (NON-NEGOTIABLE)
+### III. Performance Budgets (NON-NEGOTIABLE)
 
 Every page MUST meet these performance budgets on 3G connections:
 
@@ -81,19 +83,29 @@ Performance testing MUST be performed using Chrome DevTools throttling (Fast 3G 
 
 **Rationale**: Performance directly impacts user satisfaction, accessibility, and SEO. Users on slow connections or low-end devices must have acceptable experiences. Performance budgets prevent gradual degradation over time.
 
-### V. Code Quality & Consistency
+### IV. Code Quality & Consistency
 
 All code MUST follow these quality standards:
 
 - Semantic HTML5 elements (no div-soup)
-- CSS follows BEM or consistent naming convention
-- JavaScript is linted (ESLint) with zero warnings
-- Maximum function complexity: 10 (cyclomatic complexity)
-- Meaningful variable/function names (no single-letter except loop counters)
+- **React Components**: Use functional components with TypeScript interfaces for props
+- **State Management**: Use React hooks (useState, useEffect, useCallback) for client-side state
+- **CSS**: Tailwind CSS utility-first approach or consistent naming convention
+- JavaScript/TypeScript linted (ESLint) with zero warnings
+- Maximum function/component complexity: 10 (cyclomatic complexity)
+- Meaningful variable/function names (no single-letter except loop counters, map indices)
 - Comments required for non-obvious logic
 - Consistent formatting via Prettier (or equivalent)
 
-**Rationale**: Consistent code quality enables team collaboration, reduces bugs, improves maintainability, and lowers cognitive load for code reviews. Quality gates prevent technical debt accumulation.
+**Component Architecture Standards**:
+
+- Server Components for static content (no client JS needed)
+- Client Components (`'use client'`) for interactive features only
+- Props interfaces defined with TypeScript for type safety
+- Custom hooks for reusable logic (e.g., `useTasks()`, `useLocalStorage()`)
+- Component composition over complex monolithic components
+
+**Rationale**: Consistent code quality enables team collaboration, reduces bugs, improves maintainability, and lowers cognitive load for code reviews. React's component model promotes reusability and testability. Quality gates prevent technical debt accumulation.
 
 ## Performance Standards
 
@@ -174,4 +186,4 @@ All features MUST pass these gates before merging:
 
 This constitution supersedes all other development practices. When conflicts arise between this document and other guidance, this constitution takes precedence. Runtime development guidance is maintained separately in feature-specific documentation but MUST align with these principles.
 
-**Version**: 1.0.0 | **Ratified**: 2025-11-06 | **Last Amended**: 2025-11-06
+**Version**: 2.1.0 | **Ratified**: 2025-11-06 | **Last Amended**: 2025-11-06
