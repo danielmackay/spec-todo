@@ -157,19 +157,20 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 - [X] T057 [P] Add ARIA labels for accessibility (buttons, form inputs, collapsible sections)
 - [X] T058 [P] Implement keyboard navigation support (Tab, Enter, Escape)
 - [X] T059 Add loading states for LocalStorage operations (if applicable)
-- [X] T060 [P] Add error boundaries for graceful error handling in React components
-- [X] T061 Optimize Tailwind CSS - verify purge configuration removes unused styles
-- [ ] T062 Test responsive design at all breakpoints: 320px, 768px, 1024px, 1920px
-- [ ] T063 Run Lighthouse CI audit - verify Performance ≥90, Accessibility ≥95
-- [X] T064 Verify total bundle size <150KB gzipped per constitution
-- [ ] T065 Test cross-browser compatibility (Chrome, Firefox, Safari, Edge)
-- [X] T066 [P] Add documentation comments to complex functions
-- [X] T067 Verify purple color scheme applied consistently across all components
-- [ ] T068 Test with 100+ tasks to verify smooth scrolling and performance
-- [X] T069 Add meta tags for SEO in app/layout.tsx
-- [X] T070 Create favicon and add to public/ directory
-- [ ] T071 Run quickstart.md validation - verify all setup steps work
-- [X] T072 Final code cleanup and formatting with Prettier
+- [ ] T060 Implement LocalStorage fallback to in-memory storage with warning banner (FR-014)
+- [X] T061 [P] Add error boundaries for graceful error handling in React components
+- [X] T062 Optimize Tailwind CSS - verify purge configuration removes unused styles
+- [ ] T063 Test responsive design at all breakpoints: 320px, 768px, 1024px, 1920px
+- [ ] T064 Run Lighthouse CI audit - verify Performance ≥90, Accessibility ≥95
+- [X] T065 Verify total bundle size <150KB gzipped per constitution
+- [ ] T066 Test cross-browser compatibility (Chrome, Firefox, Safari, Edge)
+- [X] T067 [P] Add documentation comments to complex functions
+- [X] T068 Verify purple color scheme applied consistently across all components
+- [ ] T069 Test with 100+ tasks to verify smooth scrolling and performance
+- [X] T070 Add meta tags for SEO in app/layout.tsx
+- [X] T071 Create favicon and add to public/ directory
+- [ ] T072 Run quickstart.md validation - verify all setup steps work
+- [X] T073 Final code cleanup and formatting with Prettier
 
 ---
 
@@ -343,7 +344,7 @@ After Phase 7 (Polish):
 
 ## Summary
 
-**Total Tasks**: 72
+**Total Tasks**: 73
 
 - Setup: 10 tasks
 - Foundational: 7 tasks
@@ -351,7 +352,7 @@ After Phase 7 (Polish):
 - User Story 2 (P2): 11 tasks
 - User Story 3 (P3): 8 tasks
 - User Story 4 (P4): 7 tasks
-- Polish: 17 tasks
+- Polish: 18 tasks
 
 **Parallel Opportunities**: 15 tasks marked [P] can run in parallel within their phases
 
@@ -361,7 +362,15 @@ After Phase 7 (Polish):
 
 - US1: View and organize sample tasks by status and priority with collapsible completed section
 - US2: Create new tasks and verify they appear sorted correctly in active list
-- US3: Mark tasks complete and verify they move to completed group
+- US3: Toggle task completion status bidirectionally (todo ↔ completed) and verify they move between groups
 - US4: Delete tasks and verify they're removed permanently
+
+**Clarifications Applied** (Session 2025-11-06):
+
+- Task titles limited to 100 characters (FR-008)
+- Tasks with same priority sorted by creation timestamp: oldest first (FR-004)
+- Bidirectional completion toggle: completed tasks can be marked incomplete (FR-011)
+- LocalStorage fallback: in-memory storage with warning on failure (FR-014, T060)
+- Smooth animations: 300ms fade/slide transitions when tasks move between groups (FR-018, T048)
 
 **Format Validation**: ✅ All tasks follow checklist format with Task ID, [P] marker (where applicable), [Story] label (for user story tasks), and file paths in descriptions
