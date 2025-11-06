@@ -7,7 +7,7 @@
 
 ## Summary
 
-Build a modern, responsive todo task management website with priority-based organization (high/medium/low), status grouping (active/completed), and collapsible completed tasks. The application uses a purple color scheme, stores data in browser LocalStorage, and supports create, view, complete, and delete operations. Technical approach: React-based static website with TypeScript, Next.js for SSG, and React hooks for state management and DOM updates.
+Build a modern, responsive todo task management website with priority-based organization (high/medium/low), status grouping (active/completed), and collapsible completed tasks. The application uses a purple color scheme, stores data in browser LocalStorage (with in-memory fallback on failure), and supports create, view, complete/incomplete toggle, and delete operations. Tasks are sorted by priority, then by creation timestamp (oldest first). Task titles are limited to 100 characters. Visual transitions (300ms fade/slide) provide smooth feedback when tasks move between groups. Technical approach: React-based static website with TypeScript, Next.js for SSG, and React hooks for state management and DOM updates.
 
 ## Technical Context
 

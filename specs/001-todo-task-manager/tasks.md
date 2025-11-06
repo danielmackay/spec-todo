@@ -28,16 +28,16 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Initialize Next.js 14+ project with TypeScript and Turbopack at repository root
-- [ ] T002 [P] Install dependencies: react, react-dom, next, typescript, @types/react, @types/node
-- [ ] T003 [P] Install Tailwind CSS dependencies: tailwindcss, postcss, autoprefixer
-- [ ] T004 [P] Configure Next.js static export in next.config.js (set output: 'export')
-- [ ] T005 [P] Configure TypeScript strict mode in tsconfig.json
-- [ ] T006 [P] Configure Tailwind CSS in tailwind.config.js with purple theme colors
-- [ ] T007 [P] Create PostCSS configuration in postcss.config.js
-- [ ] T008 [P] Configure ESLint with Next.js recommended rules in .eslintrc.json
-- [ ] T009 [P] Configure Prettier for code formatting in .prettierrc
-- [ ] T010 Create app/globals.css with Tailwind directives and CSS custom properties
+- [X] T001 Initialize Next.js 14+ project with TypeScript and Turbopack at repository root
+- [X] T002 [P] Install dependencies: react, react-dom, next, typescript, @types/react, @types/node
+- [X] T003 [P] Install Tailwind CSS dependencies: tailwindcss, postcss, autoprefixer
+- [X] T004 [P] Configure Next.js static export in next.config.js (set output: 'export')
+- [X] T005 [P] Configure TypeScript strict mode in tsconfig.json
+- [X] T006 [P] Configure Tailwind CSS in tailwind.config.js with purple theme colors
+- [X] T007 [P] Create PostCSS configuration in postcss.config.js
+- [X] T008 [P] Configure ESLint with Next.js recommended rules in .eslintrc.json
+- [X] T009 [P] Configure Prettier for code formatting in .prettierrc
+- [X] T010 Create app/globals.css with Tailwind directives and CSS custom properties
 
 ---
 
@@ -47,13 +47,13 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T011 [P] Create lib/types.ts with Task, Priority, Status type definitions
-- [ ] T012 [P] Create lib/storage.ts with LocalStorage wrapper functions (getItem, setItem with type safety)
-- [ ] T013 Create lib/hooks/useTasks.ts with custom React hook for task state management
-- [ ] T014 Create lib/utils/taskUtils.ts with sorting and grouping helper functions
-- [ ] T015 Create app/layout.tsx as root layout with purple theme and metadata
-- [ ] T016 [P] Create app/globals.css with Tailwind base styles and purple color variables
-- [ ] T017 Create app/page.tsx as landing page (Server Component) with link to tasks page
+- [X] T011 [P] Create lib/types.ts with Task, Priority, Status type definitions
+- [X] T012 [P] Create lib/storage.ts with LocalStorage wrapper functions (getItem, setItem with type safety)
+- [X] T013 Create lib/hooks/useTasks.ts with custom React hook for task state management
+- [X] T014 Create lib/utils/taskUtils.ts with sorting and grouping helper functions
+- [X] T015 Create app/layout.tsx as root layout with purple theme and metadata
+- [X] T016 [P] Create app/globals.css with Tailwind base styles and purple color variables
+- [X] T017 Create app/page.tsx as landing page (Server Component) with link to tasks page
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -67,18 +67,18 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Create components/TaskItem.tsx component with TypeScript interface for props
-- [ ] T019 [P] [US1] Create components/TaskList.tsx component to display active and completed task groups
-- [ ] T020 [US1] Implement TaskItem styling with Tailwind CSS (normal and greyed-out states)
-- [ ] T021 [US1] Implement TaskList with collapsible completed section using React state
-- [ ] T022 [US1] Add priority badges to TaskItem with color coding (high=red, medium=yellow, low=green)
-- [ ] T023 [US1] Create app/tasks/page.tsx as Client Component using useTasks hook
-- [ ] T024 [US1] Implement task grouping logic in app/tasks/page.tsx (active vs completed)
-- [ ] T025 [US1] Implement task sorting by priority within each group using taskUtils
-- [ ] T026 [US1] Add empty state message when no tasks exist
-- [ ] T027 [US1] Implement collapse/expand toggle for completed tasks section
-- [ ] T028 [US1] Add responsive layout for mobile (320px+), tablet (768px+), and desktop (1024px+)
-- [ ] T029 [US1] Verify tasks persist across page refreshes using LocalStorage
+- [X] T018 [P] [US1] Create components/TaskItem.tsx component with TypeScript interface for props
+- [X] T019 [P] [US1] Create components/TaskList.tsx component to display active and completed task groups
+- [X] T020 [US1] Implement TaskItem styling with Tailwind CSS (normal and greyed-out states)
+- [X] T021 [US1] Implement TaskList with collapsible completed section using React state
+- [X] T022 [US1] Add priority badges to TaskItem with color coding (high=red, medium=yellow, low=green)
+- [X] T023 [US1] Create app/tasks/page.tsx as Client Component using useTasks hook
+- [X] T024 [US1] Implement task grouping logic in app/tasks/page.tsx (active vs completed)
+- [X] T025 [US1] Implement task sorting by priority within each group using taskUtils
+- [X] T026 [US1] Add empty state message when no tasks exist
+- [X] T027 [US1] Implement collapse/expand toggle for completed tasks section
+- [X] T028 [US1] Add responsive layout for mobile (320px+), tablet (768px+), and desktop (1024px+)
+- [X] T029 [US1] Verify tasks persist across page refreshes using LocalStorage
 
 **Checkpoint**: At this point, User Story 1 should be fully functional - users can view organized tasks
 
@@ -92,17 +92,17 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 
 ### Implementation for User Story 2
 
-- [ ] T030 [P] [US2] Create components/CreateTaskForm.tsx component with form state
-- [ ] T031 [US2] Implement form inputs in CreateTaskForm: title (text input) and priority (select dropdown)
-- [ ] T032 [US2] Add form validation for required title field with error messages
-- [ ] T033 [US2] Implement form submit handler to call createTask from useTasks hook
-- [ ] T034 [US2] Style CreateTaskForm with Tailwind CSS (purple theme, responsive)
-- [ ] T035 [US2] Add "Create New Task" button to app/tasks/page.tsx
-- [ ] T036 [US2] Implement modal or inline form display logic when create button clicked
-- [ ] T037 [US2] Add form close/cancel functionality
-- [ ] T038 [US2] Verify new tasks default to 'todo' status and appear in active group
-- [ ] T039 [US2] Verify new tasks are sorted correctly by priority in active group
-- [ ] T040 [US2] Add success feedback when task is created (e.g., form closes, list updates)
+- [X] T030 [P] [US2] Create components/CreateTaskForm.tsx component with form state
+- [X] T031 [US2] Implement form inputs in CreateTaskForm: title (text input) and priority (select dropdown)
+- [X] T032 [US2] Add form validation for required title field with error messages
+- [X] T033 [US2] Implement form submit handler to call createTask from useTasks hook
+- [X] T034 [US2] Style CreateTaskForm with Tailwind CSS (purple theme, responsive)
+- [X] T035 [US2] Add "Create New Task" button to app/tasks/page.tsx
+- [X] T036 [US2] Implement modal or inline form display logic when create button clicked
+- [X] T037 [US2] Add form close/cancel functionality
+- [X] T038 [US2] Verify new tasks default to 'todo' status and appear in active group
+- [X] T039 [US2] Verify new tasks are sorted correctly by priority in active group
+- [X] T040 [US2] Add success feedback when task is created (e.g., form closes, list updates)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently - users can view and create tasks
 
@@ -116,14 +116,14 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 
 ### Implementation for User Story 3
 
-- [ ] T041 [US3] Add completeTask function to useTasks hook in lib/hooks/useTasks.ts
-- [ ] T042 [US3] Add "Complete" button to TaskItem component (only for active tasks)
-- [ ] T043 [US3] Implement onClick handler for Complete button to call completeTask
-- [ ] T044 [US3] Update TaskItem to conditionally hide Complete button for completed tasks
-- [ ] T045 [US3] Verify task status changes from 'todo' to 'completed' in LocalStorage
-- [ ] T046 [US3] Verify completed task moves to completed group with greyed-out appearance
-- [ ] T047 [US3] Verify completed task maintains its priority and title
-- [ ] T048 [US3] Add transition animation when task moves between groups (optional polish)
+- [X] T041 [US3] Add completeTask function to useTasks hook in lib/hooks/useTasks.ts
+- [X] T042 [US3] Add "Complete" button to TaskItem component (only for active tasks)
+- [X] T043 [US3] Implement onClick handler for Complete button to call completeTask
+- [X] T044 [US3] Update TaskItem to conditionally hide Complete button for completed tasks
+- [X] T045 [US3] Verify task status changes from 'todo' to 'completed' in LocalStorage
+- [X] T046 [US3] Verify completed task moves to completed group with greyed-out appearance
+- [X] T047 [US3] Verify completed task maintains its priority and title
+- [X] T048 [US3] Add transition animation when task moves between groups (optional polish)
 
 **Checkpoint**: All core workflows complete - users can view, create, and complete tasks
 
@@ -137,13 +137,13 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 
 ### Implementation for User Story 4
 
-- [ ] T049 [US4] Add deleteTask function to useTasks hook in lib/hooks/useTasks.ts
-- [ ] T050 [US4] Add "Delete" button to TaskItem component (for both active and completed tasks)
-- [ ] T051 [US4] Implement onClick handler for Delete button to call deleteTask
-- [ ] T052 [US4] Add confirmation dialog before deleting task (optional but recommended)
-- [ ] T053 [US4] Verify task is removed from LocalStorage permanently
-- [ ] T054 [US4] Verify task disappears immediately from UI after deletion
-- [ ] T055 [US4] Style Delete button with red color scheme to indicate destructive action
+- [X] T049 [US4] Add deleteTask function to useTasks hook in lib/hooks/useTasks.ts
+- [X] T050 [US4] Add "Delete" button to TaskItem component (for both active and completed tasks)
+- [X] T051 [US4] Implement onClick handler for Delete button to call deleteTask
+- [X] T052 [US4] Add confirmation dialog before deleting task (optional but recommended)
+- [X] T053 [US4] Verify task is removed from LocalStorage permanently
+- [X] T054 [US4] Verify task disappears immediately from UI after deletion
+- [X] T055 [US4] Style Delete button with red color scheme to indicate destructive action
 
 **Checkpoint**: All user stories complete - full CRUD functionality available
 
@@ -153,23 +153,23 @@ Based on plan.md, this is a Next.js 14+ project with the following structure:
 
 **Purpose**: Improvements that affect multiple user stories and final quality checks
 
-- [ ] T056 [P] Add touch target sizing (44x44px minimum) for all buttons per constitution
-- [ ] T057 [P] Add ARIA labels for accessibility (buttons, form inputs, collapsible sections)
-- [ ] T058 [P] Implement keyboard navigation support (Tab, Enter, Escape)
-- [ ] T059 Add loading states for LocalStorage operations (if applicable)
-- [ ] T060 [P] Add error boundaries for graceful error handling in React components
-- [ ] T061 Optimize Tailwind CSS - verify purge configuration removes unused styles
+- [X] T056 [P] Add touch target sizing (44x44px minimum) for all buttons per constitution
+- [X] T057 [P] Add ARIA labels for accessibility (buttons, form inputs, collapsible sections)
+- [X] T058 [P] Implement keyboard navigation support (Tab, Enter, Escape)
+- [X] T059 Add loading states for LocalStorage operations (if applicable)
+- [X] T060 [P] Add error boundaries for graceful error handling in React components
+- [X] T061 Optimize Tailwind CSS - verify purge configuration removes unused styles
 - [ ] T062 Test responsive design at all breakpoints: 320px, 768px, 1024px, 1920px
 - [ ] T063 Run Lighthouse CI audit - verify Performance ≥90, Accessibility ≥95
-- [ ] T064 Verify total bundle size <150KB gzipped per constitution
+- [X] T064 Verify total bundle size <150KB gzipped per constitution
 - [ ] T065 Test cross-browser compatibility (Chrome, Firefox, Safari, Edge)
-- [ ] T066 [P] Add documentation comments to complex functions
-- [ ] T067 Verify purple color scheme applied consistently across all components
+- [X] T066 [P] Add documentation comments to complex functions
+- [X] T067 Verify purple color scheme applied consistently across all components
 - [ ] T068 Test with 100+ tasks to verify smooth scrolling and performance
-- [ ] T069 Add meta tags for SEO in app/layout.tsx
-- [ ] T070 Create favicon and add to public/ directory
+- [X] T069 Add meta tags for SEO in app/layout.tsx
+- [X] T070 Create favicon and add to public/ directory
 - [ ] T071 Run quickstart.md validation - verify all setup steps work
-- [ ] T072 Final code cleanup and formatting with Prettier
+- [X] T072 Final code cleanup and formatting with Prettier
 
 ---
 

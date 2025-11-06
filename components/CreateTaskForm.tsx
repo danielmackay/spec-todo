@@ -26,8 +26,8 @@ export function CreateTaskForm({ onCreateTask }: CreateTaskFormProps) {
       setError('Task title cannot be empty');
       return;
     }
-    if (trimmedTitle.length > 500) {
-      setError('Task title must be 500 characters or less');
+    if (trimmedTitle.length > 100) {
+      setError('Task title must be 100 characters or less');
       return;
     }
 
@@ -74,12 +74,12 @@ export function CreateTaskForm({ onCreateTask }: CreateTaskFormProps) {
             ${error ? 'border-red-500' : 'border-gray-300'}
           `}
           placeholder="Enter task description..."
-          maxLength={500}
+          maxLength={100}
           autoComplete="off"
         />
         {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
         <p className="mt-1 text-xs text-gray-500">
-          {title.length} / 500 characters
+          {title.length} / 100 characters
         </p>
       </div>
 

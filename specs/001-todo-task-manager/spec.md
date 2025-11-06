@@ -5,6 +5,16 @@
 **Status**: Draft  
 **Input**: User description: "Create a website to manage todo tasks. It should have a modern & sleek UI. Including a modern purple color scheme. There should be a 2nd page that shows the list of todo items. A todo item will have a title, status (todo, or completed) and a priority. The todo items will be split into two groups. One group for todo items, and a 2nd group below for completed items. The completed items should have a differnent greyed out appearance. The completed items should also be able to be collapsed. There should be a button to create a new todo item. The todo items should have priorities of low, medium and high, and sorted by these priority (high first, then medium, then low.). A todo item should also be able to be deleted."
 
+## Clarifications
+
+### Session 2025-11-06
+
+- Q: What is the maximum allowed length for task titles? → A: 100 characters
+- Q: When multiple tasks have the same priority, how should they be ordered? → A: Oldest first (earliest creation timestamp)
+- Q: Should users be able to mark completed tasks back as incomplete (toggle completion status)? → A: Yes, completed tasks can be marked incomplete
+- Q: What should happen when LocalStorage operations fail (e.g., quota exceeded, browser storage disabled)? → A: Fallback to in-memory, warn user
+- Q: Should the app provide visual feedback (animation/transition) when tasks move between groups (active ↔ completed)? → A: Yes, subtle fade/slide animation (300ms)
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - View and Organize Tasks (Priority: P1)
@@ -45,17 +55,17 @@ A user wants to add a new task to their list by clicking a create button, enteri
 
 ### User Story 3 - Mark Tasks Complete (Priority: P3)
 
-A user can mark an active task as completed, which moves it from the active tasks group to the completed tasks group with a greyed-out appearance.
+A user can toggle task completion status: mark active tasks as completed (moving them to the completed group with greyed-out appearance) or mark completed tasks as incomplete (moving them back to the active group).
 
-**Why this priority**: This enables the workflow of task completion. While important, users can still benefit from P1 (viewing) and P2 (creating) without this feature. This story is independently valuable as it provides task status management.
+**Why this priority**: This enables the workflow of task completion and correction. While important, users can still benefit from P1 (viewing) and P2 (creating) without this feature. This story is independently valuable as it provides bidirectional task status management.
 
-**Independent Test**: Can be fully tested by creating an active task, marking it as complete, and verifying it moves to the completed tasks group with greyed-out styling and maintains its title and priority information.
+**Independent Test**: Can be fully tested by creating an active task, marking it as complete, verifying it moves to the completed tasks group with greyed-out styling, then marking it incomplete again and verifying it returns to the active tasks group.
 
 **Acceptance Scenarios**:
 
 1. **Given** a task exists in the active tasks group, **When** the user marks it as completed, **Then** the task moves to the completed tasks group with greyed-out appearance
 2. **Given** a task is marked as completed, **When** the completed tasks section is visible, **Then** the task appears with its original title and priority but with visual indication it's complete
-3. **Given** a task is in the completed group, **When** the user marks it as incomplete (if applicable), **Then** the task moves back to the active tasks group with normal appearance
+3. **Given** a task is in the completed group, **When** the user marks it as incomplete, **Then** the task moves back to the active tasks group with normal appearance and maintains its original priority
 
 ---
 
@@ -78,10 +88,10 @@ A user can permanently delete a task (either active or completed) from their tas
 ### Edge Cases
 
 - What happens when a user has 50+ tasks in each group? (Scrolling behavior, performance)
-- How does the system handle very long task titles? (Text truncation, wrapping)
-- What happens if a user tries to create a task with only whitespace in the title?
-- How are tasks ordered when multiple tasks have the same priority?
-- What happens if a user quickly toggles the collapse/expand button for completed tasks multiple times?
+- How does the system handle very long task titles? (Text truncation at 100 characters, display wrapping)
+- What happens if a user tries to create a task with only whitespace in the title? (Validation error)
+- What happens if LocalStorage quota is exceeded or browser storage is disabled? (Fallback to in-memory storage with warning banner)
+- What happens if a user quickly toggles the collapse/expand button for completed tasks multiple times? (Debouncing, animation handling)
 - How does the UI respond on very narrow mobile screens (320px)?
 
 ## Requirements *(mandatory)*
@@ -91,23 +101,26 @@ A user can permanently delete a task (either active or completed) from their tas
 - **FR-001**: System MUST display a home/landing page and a separate task list page
 - **FR-002**: System MUST display all tasks in two distinct groups: active tasks (status: todo) and completed tasks (status: completed)
 - **FR-003**: System MUST sort tasks within each group by priority: high priority first, then medium, then low
-- **FR-004**: System MUST display completed tasks with a visually distinct greyed-out appearance
-- **FR-005**: System MUST provide a collapse/expand control for the completed tasks section
-- **FR-006**: System MUST provide a button to create a new task
-- **FR-007**: System MUST require a title for each task
-- **FR-008**: System MUST support three priority levels: low, medium, and high
-- **FR-009**: System MUST assign each task a status of either "todo" or "completed"
-- **FR-010**: System MUST provide functionality to mark a task as completed
-- **FR-011**: System MUST provide functionality to delete a task permanently
-- **FR-012**: System MUST persist tasks between page refreshes
-- **FR-013**: System MUST use a modern purple color scheme throughout the interface
-- **FR-014**: System MUST be fully responsive and functional on mobile, tablet, and desktop screen sizes
-- **FR-015**: System MUST maintain sort order (by priority) when tasks are added, completed, or status changes
+- **FR-004**: System MUST sort tasks with the same priority by creation timestamp: oldest first (earliest creation date appears at top)
+- **FR-005**: System MUST display completed tasks with a visually distinct greyed-out appearance
+- **FR-006**: System MUST provide a collapse/expand control for the completed tasks section
+- **FR-007**: System MUST provide a button to create a new task
+- **FR-008**: System MUST require a title for each task (minimum 1 character, maximum 100 characters)
+- **FR-009**: System MUST support three priority levels: low, medium, and high
+- **FR-010**: System MUST assign each task a status of either "todo" or "completed"
+- **FR-011**: System MUST provide functionality to toggle task completion status (mark as completed or mark as incomplete)
+- **FR-012**: System MUST provide functionality to delete a task permanently
+- **FR-013**: System MUST persist tasks between page refreshes using LocalStorage
+- **FR-014**: System MUST fallback to in-memory storage and display a warning message when LocalStorage operations fail
+- **FR-015**: System MUST use a modern purple color scheme throughout the interface
+- **FR-016**: System MUST be fully responsive and functional on mobile, tablet, and desktop screen sizes
+- **FR-017**: System MUST maintain sort order (by priority, then by creation timestamp oldest-first) when tasks are added, completed, or status changes
+- **FR-018**: System MUST provide smooth visual transitions (fade/slide animation, 300ms duration) when tasks move between active and completed groups
 
 ### Key Entities
 
 - **Todo Task**: Represents a single task item with the following attributes:
-  - Title: The name/description of the task (required, text)
+  - Title: The name/description of the task (required, text, 1-100 characters)
   - Status: Either "todo" or "completed" (required, defaults to "todo")
   - Priority: One of "low", "medium", or "high" (required)
   - Created timestamp: When the task was created (for tie-breaking in sort order)
@@ -129,10 +142,11 @@ A user can permanently delete a task (either active or completed) from their tas
 ## Assumptions
 
 - Tasks are stored client-side (browser local storage) - no backend/server required for MVP
+- If LocalStorage fails, system falls back to in-memory storage with a warning to the user
 - No user authentication required - single user per browser/device
 - No task editing capability required - users can delete and recreate if changes needed
-- Task creation timestamp is used to break ties when tasks have the same priority
+- Tasks with the same priority are sorted by creation timestamp (oldest first)
 - Completed tasks remain permanently until explicitly deleted
 - No task categories, tags, or due dates in this version
 - Purple color scheme will use modern, accessible color combinations (sufficient contrast for readability)
-- "Modern & sleek UI" implies clean design, good spacing, smooth animations, and contemporary visual styling
+- "Modern & sleek UI" implies clean design, good spacing, smooth animations (300ms transitions), and contemporary visual styling

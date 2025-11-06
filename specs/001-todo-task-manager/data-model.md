@@ -30,10 +30,10 @@ interface Task {
 | Field | Type | Required | Constraints | Description |
 |-------|------|----------|-------------|-------------|
 | `id` | string | Yes | UUID v4 format | Unique identifier generated via `crypto.randomUUID()` |
-| `title` | string | Yes | 1-500 chars, trimmed | Task description - cannot be empty or whitespace-only |
+| `title` | string | Yes | 1-100 chars, trimmed | Task description - cannot be empty or whitespace-only |
 | `priority` | Priority | Yes | Enum: 'low' \| 'medium' \| 'high' | Determines sort order within status groups |
 | `status` | Status | Yes | Enum: 'todo' \| 'completed' | Task completion state - determines grouping |
-| `createdAt` | number | Yes | Positive integer | Creation timestamp for tie-breaking in sort |
+| `createdAt` | number | Yes | Positive integer | Creation timestamp - used for tie-breaking when priorities match (oldest first) |
 
 **Validation Rules**:
 
@@ -45,8 +45,8 @@ function validateTask(task: Partial<Task>): string[] {
   if (!task.title || task.title.trim().length === 0) {
     errors.push('Title is required and cannot be empty');
   }
-  if (task.title && task.title.length > 500) {
-    errors.push('Title must be 500 characters or less');
+  if (task.title && task.title.length > 100) {
+    errors.push('Title must be 100 characters or less');
   }
   
   // Priority validation
@@ -87,15 +87,14 @@ const PRIORITY_ORDER: Record<Priority, number> = {
 
 ```typescript
 type Status = 'todo' | 'completed';
-```typescript
-type Status = 'todo' | 'completed';
 ```
 
 **State Transitions**:
 
 ```text
-todo → completed  (mark as complete)
-completed → todo  (mark as incomplete - optional feature)
+todo ↔ completed  (bidirectional toggle)
+  - todo → completed: Mark task as complete (moves to completed group)
+  - completed → todo: Mark task as incomplete (moves back to active group)
 ```
 
 **Display Mapping**:
@@ -157,7 +156,7 @@ function sortTasks(tasks: Task[]): Task[] {
     const priorityDiff = PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority];
     if (priorityDiff !== 0) return priorityDiff;
     
-    // Secondary sort: Creation time (oldest first for tie-breaking)
+    // Secondary sort: Creation time (OLDEST FIRST for tie-breaking)
     return a.createdAt - b.createdAt;
   });
 }
@@ -204,9 +203,16 @@ Tasks are stored as a JSON array in LocalStorage.
 ```typescript
 class TaskStorage {
   private readonly STORAGE_KEY = 'spec-todo-tasks';
+  private inMemoryFallback: Task[] | null = null;
+  private storageAvailable = true;
   
   // Load all tasks from storage
   loadTasks(): Task[] {
+    // Check if using fallback mode
+    if (!this.storageAvailable && this.inMemoryFallback !== null) {
+      return this.inMemoryFallback;
+    }
+    
     try {
       const data = localStorage.getItem(this.STORAGE_KEY);
       if (!data) return [];
@@ -215,7 +221,8 @@ class TaskStorage {
       return tasks.filter(this.isValidTask);
     } catch (error) {
       console.error('Failed to load tasks:', error);
-      return [];
+      this.activateFallbackMode();
+      return this.inMemoryFallback || [];
     }
   }
   
@@ -223,12 +230,29 @@ class TaskStorage {
   saveTasks(tasks: Task[]): void {
     try {
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(tasks));
+      this.storageAvailable = true;
     } catch (error) {
+      console.error('Failed to save tasks:', error);
+      this.activateFallbackMode();
+      this.inMemoryFallback = tasks;
+      
       if (error instanceof DOMException && error.name === 'QuotaExceededError') {
-        throw new Error('Storage quota exceeded - too many tasks');
+        throw new Error('Storage quota exceeded - using in-memory fallback');
       }
-      throw error;
+      throw new Error('Storage unavailable - using in-memory fallback');
     }
+  }
+  
+  // Activate fallback mode with warning
+  private activateFallbackMode(): void {
+    this.storageAvailable = false;
+    if (this.inMemoryFallback === null) {
+      this.inMemoryFallback = [];
+    }
+    // Emit warning event for UI to display banner
+    window.dispatchEvent(new CustomEvent('storage-fallback', {
+      detail: { message: 'Tasks will not persist across sessions' }
+    }));
   }
   
   // Validate task structure
@@ -239,6 +263,8 @@ class TaskStorage {
     return (
       typeof t.id === 'string' &&
       typeof t.title === 'string' &&
+      t.title.length >= 1 &&
+      t.title.length <= 100 &&
       ['low', 'medium', 'high'].includes(t.priority as string) &&
       ['todo', 'completed'].includes(t.status as string) &&
       typeof t.createdAt === 'number'

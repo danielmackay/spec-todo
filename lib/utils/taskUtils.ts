@@ -6,7 +6,7 @@ import type { Task, Priority } from '../types';
 import { PRIORITY_CONFIG } from '../types';
 
 /**
- * Sort tasks by priority (high → medium → low) then by creation date (newest first)
+ * Sort tasks by priority (high → medium → low) then by creation date (OLDEST first)
  * @param tasks - Array of tasks to sort
  * @returns Sorted copy of tasks array
  */
@@ -19,8 +19,8 @@ export function sortTasksByPriority(tasks: Task[]): Task[] {
       return priorityDiff;
     }
 
-    // Then by creation date (newest first)
-    return b.createdAt - a.createdAt;
+    // Then by creation date (OLDEST FIRST - ascending timestamp)
+    return a.createdAt - b.createdAt;
   });
 }
 
@@ -71,11 +71,11 @@ export function getTaskCountByPriority(tasks: Task[]): Record<
 /**
  * Validate task title
  * @param title - Title to validate
- * @returns true if valid, false otherwise
+ * @returns true if valid (1-100 characters), false otherwise
  */
 export function isValidTaskTitle(title: string): boolean {
   const trimmed = title.trim();
-  return trimmed.length >= 1 && trimmed.length <= 500;
+  return trimmed.length >= 1 && trimmed.length <= 100;
 }
 
 /**
